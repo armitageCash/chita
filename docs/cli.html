@@ -73,6 +73,21 @@ title: Chita CLI
       <div class="cmd"><div class="cmd-top"><h3>chita --dashboard</h3></div><p>Abre el dashboard local (Admin).</p><pre><code>chita --repo . --dashboard</code></pre></div>
     </section>
 
+    <section class="group">
+      <p class="label">Pipelines / Runners</p>
+      <div class="cmd"><div class="cmd-top"><h3>chita actions</h3></div><p>Ejecuta workflows locales (runner Docker). Los workflows viven en <code>.chita/workflows/*.yml</code>.</p><pre><code>chita actions list
+chita actions run &lt;workflow&gt;
+chita actions runs</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>Workflow (YAML)</h3></div><p>Define pasos/jobs, imagen Docker, comando y disparadores por evento (<code>on</code>).</p><pre><code>name: build
+on: [push, pr.created]
+jobs:
+  test:
+    image: node:20
+    run: npm test</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>Triggers y secretos</h3></div><p>Eventos comunes: <code>push</code>, <code>pr.created</code>, <code>pr.merged</code>, <code>issue.created</code>. Los secretos se gestionan desde el dashboard (Actions).</p><pre><code># ejecutar manualmente
+chita actions run build</code></pre></div>
+    </section>
+
     <div class="foot">
       <div><a href="./index.html">Inicio</a> · <a href="https://github.com/armitageCash/chita">Repositorio</a></div>
       <div>Chita · local-first / P2P</div>
