@@ -15,7 +15,7 @@ if ($Version -eq 'latest') {
 
 Write-Host "Resolviendo release $Version para $target..."
 $release = Invoke-RestMethod -Uri $api -Headers @{ 'User-Agent' = 'chita-installer' }
-$asset = $release.assets | Where-Object { $_.browser_download_url -match $target } | Select-Object -First 1
+$asset = $release.assets | Where-Object { $_.browser_download_url -match $target -and $_.name -notmatch '\.sha256$' -and $_.name -notmatch '\.sig$' } | Select-Object -First 1
 if (-not $asset) {
   throw "No se encontró asset para $target en la release $Version. Revisa https://github.com/$Repo/releases"
 }
