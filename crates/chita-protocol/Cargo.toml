@@ -1,0 +1,30 @@
+[package]
+name = "chita-protocol"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita Protocol - Wire protocol, message types, serialization (CBOR/MessagePack)"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_cbor = { workspace = true }
+rmp-serde = { workspace = true }
+blake3 = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+ciborium = { version = "0.2", features = ["std"] }
+hex = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+proptest = { workspace = true }

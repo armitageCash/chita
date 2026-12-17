@@ -1,0 +1,38 @@
+# Build outputs
+/target/
+**/target/
+**/dist/
+**/.vite/
+
+# Node
+**/node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/
+
+# Local env/secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Chita local data / smoke
+.chita/
+**/.chita/
+
+# Installers / archives / local junk
+*.msi
+*.7z
+*.zip
+*.exe
+*.tar.gz
+
+# Temp
+/tmp/
+.opencode/

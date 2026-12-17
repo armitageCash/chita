@@ -1,0 +1,32 @@
+[package]
+name = "chita-issues"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita Issues - Issue tracking, labels, milestones, comments"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+chita-protocol = { path = "../chita-protocol" }
+chita-identity = { path = "../chita-identity" }
+chita-repository = { path = "../chita-repository" }
+chita-events = { path = "../chita-events" }
+chita-storage = { path = "../chita-storage" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+proptest = { workspace = true }

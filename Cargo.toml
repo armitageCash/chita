@@ -1,0 +1,145 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/chita-core",
+    "crates/chita-identity",
+    "crates/chita-protocol",
+    "crates/chita-object-store",
+    "crates/chita-storage",
+    "crates/chita-repository",
+    "crates/chita-cli",
+    "crates/chita-p2p",
+    "crates/chita-pr",
+    "crates/chita-issue",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/chita/chita"
+authors = ["Chita Contributors"]
+categories = ["command-line-utilities", "network-programming", "distributed-systems", "version-control"]
+keywords = ["p2p", "offline-first", "git", "distributed", "version-control", "ai-assisted"]
+description = "Chita - A distributed version control platform (P2P, offline-first, AI-assisted)"
+
+[workspace.dependencies]
+# Core dependencies
+tokio = { version = "1.38", features = ["full", "rt-multi-thread"] }
+tokio-util = "0.7"
+futures = "0.3"
+bytes = "1.5"
+similar = "2.7"
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# CLI
+clap = { version = "4.5", features = ["derive", "env", "help", "usage"] }
+clap_complete = "4.5"
+colored = "2.0"
+comfy-table = "6.0"
+rpassword = "7.0"
+dirs = "5.0"
+ctrlc = "3.4"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_cbor = "0.11"
+rmp-serde = "1.1"
+toml = "0.8"
+
+# Hashing
+blake3 = "1.5"
+crc32c = "0.6"
+zstd = "0.13"
+
+# Cryptography
+ed25519-dalek = { version = "2.0", features = ["pkcs8", "zeroize"] }
+pkcs8 = "0.10"
+x25519-dalek = "2.0"
+rand = { version = "0.8", features = ["std", "serde"] }
+zeroize = "1.7"
+multibase = "0.9"
+
+# P2P - libp2p
+libp2p = { version = "0.54", default-features = false, features = [
+    "tokio", "tcp", "quic", "noise", "yamux", "ping", "ed25519"
+] }
+libp2p-swarm = "0.54"
+libp2p-core = "0.54"
+libp2p-identity = "0.54"
+libp2p-multiaddr = "0.54"
+libp2p-peerstore = "0.54"
+libp2p-kad = { version = "0.54", features = ["store"] }
+libp2p-gossipsub = "0.54"
+libp2p-autonat = "0.54"
+
+# Storage
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite", "uuid", "chrono", "json", "migrate"] }
+rusqlite = { version = "0.31", features = ["bundled", "modern_sqlite", "serde_json", "chrono", "uuid"] }
+rocksdb = { version = "0.21", features = ["lz4", "zstd"] }
+
+# API
+axum = { version = "0.7", features = ["ws", "json", "form"] }
+axum-extra = { version = "0.9", features = ["cookie-jar", "multipart"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace", "compression", "limit"] }
+hyper = { version = "1.0", features = ["full"] }
+http = "1.0"
+mime = "0.3"
+
+# AI
+async-openai = { version = "0.19", features = ["chat", "embeddings", "files", "models", "assistants", "realtime"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream", "gzip", "brotli", "deflate"] }
+
+# Utilities
+uuid = { version = "1.7", features = ["v4", "v7", "serde", "fast-rng"] }
+chrono = { version = "0.4", features = ["serde", "clock"] }
+url = "2.5"
+base64 = { version = "0.21", features = ["std"] }
+hex = "0.4"
+parking_lot = "0.12"
+dashmap = "5.5"
+once_cell = "1.19"
+
+# Observability
+opentelemetry = { version = "0.23", features = ["metrics", "trace", "metrics-api", "trace-api"] }
+opentelemetry-prometheus = "0.20"
+opentelemetry-otlp = { version = "0.17", features = ["tonic"] }
+metrics = "0.21"
+metrics-exporter-prometheus = "0.13"
+
+# Testing
+pretty_assertions = { version = "1.4" }
+tempfile = "3.8"
+predicates = "3.0"
+proptest = { version = "1.3" }
+quickcheck = { version = "1.0" }
+mockall = { version = "0.12" }
+wiremock = { version = "0.6" }
+async-trait = "0.1"
+
+# [workspace.lints]
+# rust = { edition = "2021" }
+# clippy = { all = "warn", pedantic = "warn", nursery = "warn", cargo = "warn", restriction = "off" }
+
+[profile.dev]
+opt-level = 0
+debug = true
+overflow-checks = true
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.test]
+opt-level = 0
+debug = true
+overflow-checks = true

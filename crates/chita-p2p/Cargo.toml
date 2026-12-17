@@ -1,0 +1,23 @@
+[package]
+name = "chita-p2p"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita private P2P transport over TCP and QUIC"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+futures = { workspace = true }
+libp2p = { workspace = true, features = ["request-response", "cbor", "macros"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }

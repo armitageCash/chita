@@ -1,0 +1,57 @@
+[package]
+name = "chita-cli"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita CLI - Command-line interface for the Chita distributed VCS"
+
+[[bin]]
+name = "chita"
+path = "src/main.rs"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+chita-repository = { path = "../chita-repository" }
+chita-identity = { path = "../chita-identity" }
+chita-storage = { path = "../chita-storage" }
+chita-object-store = { path = "../chita-object-store" }
+chita-protocol = { path = "../chita-protocol" }
+chita-p2p = { path = "../chita-p2p" }
+chita-pr = { path = "../chita-pr" }
+chita-issue = { path = "../chita-issue" }
+libp2p = { workspace = true }
+zeroize = { workspace = true }
+axum = { workspace = true }
+
+clap = { workspace = true, features = ["derive", "env", "string", "wrap_help", "color", "help"] }
+tokio = { workspace = true }
+futures = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+colored = { workspace = true }
+comfy-table = { workspace = true }
+rpassword = { workspace = true }
+dirs = { workspace = true }
+ctrlc = { workspace = true }
+clap_complete = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+toml = { workspace = true }
+hex = { workspace = true }
+sha2 = "0.10"
+similar = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tower = { workspace = true, features = ["util"] }
+# predicates = { workspace = true }

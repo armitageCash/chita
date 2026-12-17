@@ -1,0 +1,35 @@
+[package]
+name = "chita-admin"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita Admin - Admin CLI and server components"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+chita-protocol = { path = "../chita-protocol" }
+chita-identity = { path = "../chita-identity" }
+chita-repository = { path = "../chita-repository" }
+chita-p2p = { path = "../chita-p2p" }
+chita-pipeline = { path = "../chita-pipeline" }
+chita-ai = { path = "../chita-ai" }
+chita-security = { path = "../chita-security" }
+chita-storage = { path = "../chita-storage" }
+chita-api = { path = "../chita-api" }
+
+clap = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+proptest = { workspace = true }

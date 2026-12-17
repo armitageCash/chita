@@ -1,0 +1,31 @@
+[package]
+name = "chita-collaboration"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita Collaboration - Real-time editing, CRDTs, presence"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+chita-protocol = { path = "../chita-protocol" }
+chita-identity = { path = "../chita-identity" }
+chita-events = { path = "../chita-events" }
+chita-p2p = { path = "../chita-p2p" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+proptest = { workspace = true }

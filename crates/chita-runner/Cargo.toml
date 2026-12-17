@@ -1,0 +1,37 @@
+[package]
+name = "chita-runner"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita Runner - Docker-based CI/CD runner isolation"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+chita-protocol = { path = "../chita-protocol" }
+chita-identity = { path = "../chita-identity" }
+chita-pipeline = { path = "../chita-pipeline" }
+chita-events = { path = "../chita-events" }
+chita-storage = { path = "../chita-storage" }
+
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+
+# Docker client
+bollard = { version = "0.17", features = ["tokio-tls", "stream", "events"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+proptest = { workspace = true }
+wiremock = { workspace = true }

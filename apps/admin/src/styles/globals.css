@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --background: #0c0f0e;
+  --foreground: #e6ece9;
+  --card: #121715;
+  --card-foreground: #e6ece9;
+  --muted: #191f1c;
+  --muted-foreground: #8d9992;
+  --border: #252e29;
+  --primary: #c6ff00;
+  --primary-foreground: #141a00;
+  --success: #c6ff00;
+  --warning: #edbd67;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 360px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #4a5f00;
+  color: #f7ffe0;
+}
+
+* {
+  scrollbar-color: #3a4840 #111513;
+  scrollbar-width: thin;
+}
+
+/* Form controls (dashboard) */
+input[type="checkbox"],
+input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid #3a4840;
+  background: #141a18;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+input[type="checkbox"] { border-radius: 0.3rem; }
+input[type="radio"] { border-radius: 999px; }
+input[type="checkbox"]:hover,
+input[type="radio"]:hover { border-color: var(--primary); }
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible { outline: 2px solid rgba(198,255,0,.35); outline-offset: 2px; }
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 0.58rem;
+  height: 0.34rem;
+  border: 2px solid #06120b;
+  border-top: 0;
+  border-right: 0;
+  transform: rotate(-45deg) translate(0px, -1px);
+}
+input[type="radio"]:checked::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: #06120b;
+}
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Session error screen */
+.session-gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(198,255,0,.10), transparent 60%),
+    var(--background);
+  color: var(--foreground);
+}
+.session-gate__card {
+  width: min(560px, 100%);
+  background: linear-gradient(180deg, rgba(25,31,28,.95), rgba(18,23,21,.98));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  text-align: center;
+}
+.session-gate__icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(237,189,103,.10);
+  border: 1px solid rgba(237,189,103,.25);
+  color: #edbd67;
+}
+.session-gate__eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.session-gate__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+  color: var(--foreground);
+}
+.session-gate__message {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.session-gate__hint {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0f1413;
+  color: #c9d5ce;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.session-gate__hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--primary);
+}
+.session-gate__brand {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #6f7c75;
+}
+
+@keyframes splashbar{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}

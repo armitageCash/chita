@@ -1,0 +1,35 @@
+[package]
+name = "chita-storage"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+keywords = { workspace = true }
+description = "Chita Storage - Storage abstraction (SQLite metadata + object store)"
+
+[dependencies]
+chita-core = { path = "../chita-core" }
+chita-object-store = { path = "../chita-object-store" }
+chita-protocol = { path = "../chita-protocol" }
+
+async-trait = { workspace = true }
+sqlx = { workspace = true }
+rusqlite = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+once_cell = { workspace = true }
+toml = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+proptest = { workspace = true }
+tempfile = "3.8"

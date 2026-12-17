@@ -1,0 +1,20 @@
+name: foundation
+description: Phase 1 Core — Repository model, identity, object store, CLI
+status: archived
+created: "2026-09-02"
+updated: "2026-09-02"
+phase: archive
+artifacts:
+  proposal: proposal.md
+  specs:
+    - chita-core
+    - chita-identity
+    - chita-protocol
+    - chita-repository
+    - chita-storage
+    - chita-object-store
+    - chita-cli
+  design: design.md
+  tasks: tasks/tasks.md
+  verify: verify/verify-report.md
+  archive: archive-report.md

@@ -1,0 +1,7 @@
+title: Chita
+description: Control de versiones local-first con sync P2P.
+theme: null
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
