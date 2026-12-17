@@ -6,87 +6,120 @@ title: Chita
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chita — Local-first VCS</title>
-  <meta name="description" content="Chita: control de versiones local-first con sync P2P. Instala y empieza en segundos." />
+  <title>Chita</title>
+  <meta name="description" content="Control de versiones local-first con sync P2P." />
   <link rel="icon" href="./favicon.ico" />
   <style>
-    :root{
-      --bg:#0c0f0e; --bg2:#121715; --fg:#e6ece9; --muted:#8d9992; --border:#252e29;
-      --lime:#c6ff00; --lime2:#d7ff4d;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
-    a{color:var(--lime);text-decoration:none} a:hover{text-decoration:underline}
-    .wrap{max-width:980px;margin:0 auto;padding:48px 20px 64px}
-    .brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-    .logo{width:44px;height:44px;border-radius:12px;border:1px solid #3a4a12;background:#111;object-fit:contain}
-    .name{font-size:28px;font-weight:900;letter-spacing:.18em}
-    .tag{display:inline-block;margin-left:8px;padding:4px 10px;border:1px solid #3a4a12;border-radius:999px;color:var(--lime);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(198,255,0,.06)}
-    h1{margin:10px 0 10px;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:820px}
+    :root{--bg:#0c0f0e;--bg2:#121715;--fg:#e6ece9;--muted:#8d9992;--border:#252e29;--lime:#c6ff00;--lime2:#d7ff4d;}
+    *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{width:34px;height:34px;border-radius:10px;border:1px solid #3a4a12;background:#111}
+    .brand span{font-weight:900;letter-spacing:.2em;font-size:18px}
+    .navlinks{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+    .navlinks a:hover{color:var(--fg)}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:18px 0 10px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+    .eyebrow::before{content:"";width:18px;height:1px;background:var(--lime)}
+    h1{margin:0;font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.03em;max-width:560px}
     h1 .accent{color:var(--lime)}
-    .lead{max-width:760px;color:var(--muted);font-size:17px;line-height:1.7;margin:0 0 28px}
-    .panel{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin:18px 0}
-    .label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-    pre{margin:0;background:#0a0d0c;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;position:relative}
+    .sub{margin:16px 0 0;max-width:520px;color:var(--muted);font-size:16px;line-height:1.7}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid var(--border);transition:.15s ease}
+    .btn-primary{background:var(--lime);color:#141a00;border-color:var(--lime)}
+    .btn-primary:hover{background:var(--lime2)}
+    .btn-ghost{background:transparent;color:var(--fg)}
+    .btn-ghost:hover{border-color:#3a4a12;color:var(--lime)}
+    .shot{background:linear-gradient(180deg,#141918,#0f1312);border:1px solid var(--border);border-radius:16px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .shot-top{display:flex;align-items:center;gap:6px;padding:4px 4px 10px}
+    .dot{width:9px;height:9px;border-radius:50%;background:#2a3330;border:1px solid #3a4540}
+    .shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #1f2725;background:#0a0d0c}
+    .shot-cap{margin-top:10px;font-size:11px;color:var(--muted);text-align:center}
+    .section{margin-top:34px}
+    .label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+    .install{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    pre{margin:0;background:#0a0d0c;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto}
     code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#dbe7df}
     .cmd{color:var(--lime2)}
     .copy{appearance:none;border:1px solid #3a4a12;background:rgba(198,255,0,.08);color:var(--lime);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
     .copy:hover{background:rgba(198,255,0,.14)}
-    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     @media (max-width:860px){.grid{grid-template-columns:1fr}}
     .card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
     .card h3{margin:0 0 8px;font-size:14px}
     .card p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.6}
-    .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:10px}
+    .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .foot a{color:var(--lime)}
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="brand">
-      <img class="logo" src="./icon-192.png" alt="Chita logo" />
-      <div><span class="name">CHITA</span><span class="tag">local-first</span></div>
+    <div class="nav">
+      <div class="brand">
+        <img src="./icon-192.png" alt="Chita" />
+        <span>CHITA</span>
+      </div>
+      <div class="navlinks">
+        <a href="./cli.html">Documentación</a>
+        <a href="https://github.com/armitageCash/chita">GitHub</a>
+      </div>
     </div>
 
-    <h1>Control de versiones <span class="accent">local-first</span>, con sync P2P.</h1>
-    <p class="lead">Chita es un VCS pensado para trabajar offline, con historial local y sincronización peer-to-peer. Minimalista, rápido y tuyo.</p>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Local-first VCS</div>
+        <h1>Versiona. <span class="accent">Sin depender</span> de nadie.</h1>
+        <p class="sub">Control de versiones local-first con sync P2P. Tu historial, en tu máquina.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#instalar">Guía de instalación</a>
+          <a class="btn btn-ghost" href="./cli.html">Documentación</a>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="shot-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <img src="./screenshot-dashboard.png" alt="Dashboard de Chita" />
+        <div class="shot-cap">Chita Admin Dashboard</div>
+      </div>
+    </section>
 
-    <section class="panel">
+    <section class="section install" id="instalar">
       <div class="row">
-        <p class="label" style="margin:0">Instalar (Linux / macOS)</p>
+        <p class="label" style="margin:0">Instalar</p>
         <button class="copy" data-copy="curl -fsSL https://armitagecash.github.io/chita/install.sh | sh">Copiar</button>
       </div>
       <pre><code><span class="cmd">curl -fsSL https://armitagecash.github.io/chita/install.sh | sh</span></code></pre>
-      <p class="note">En Windows (PowerShell):</p>
-      <pre><code><span class="cmd">powershell -NoProfile -Command "iex (irm 'https://raw.githubusercontent.com/armitageCash/chita/main/docs/install.ps1')"</span></code></pre>
-      <p class="note">El instalador detecta sistema/arquitectura, descarga la release, verifica SHA256 y deja <code>chita</code> listo en tu PATH.</p>
+      <p class="note">Windows (PowerShell): <code>powershell -NoProfile -Command "iex (irm 'https://raw.githubusercontent.com/armitageCash/chita/main/docs/install.ps1')"</code></p>
     </section>
 
-    <section>
+    <section class="section">
       <p class="label">Comandos básicos</p>
       <div class="grid">
         <div class="card">
           <h3>Clonar</h3>
-          <p>Trae un repositorio Chita a tu máquina.</p>
+          <p>Trae un repositorio a tu máquina.</p>
           <pre><code><span class="cmd">chita clone &lt;uri&gt;</span></code></pre>
         </div>
         <div class="card">
           <h3>Commit</h3>
-          <p>Registra cambios en el historial local.</p>
+          <p>Guarda cambios en el historial local.</p>
           <pre><code><span class="cmd">chita commit -m "mensaje"</span></code></pre>
         </div>
         <div class="card">
           <h3>Push / Sync</h3>
-          <p>Sincroniza cambios con tus peers.</p>
+          <p>Sincroniza con tus peers.</p>
           <pre><code><span class="cmd">chita push</span></code></pre>
         </div>
       </div>
     </section>
 
     <div class="foot">
-      <div>¿Buscas más? <a href="https://github.com/armitageCash/chita">Repositorio</a> · <a href="https://github.com/armitageCash/chita/tree/main/docs">Docs</a></div>
-      <div>© Chita · local-first / P2P</div>
+      <div><a href="https://github.com/armitageCash/chita">Repositorio</a> · <a href="./cli.html">Referencia CLI</a></div>
+      <div>Chita · local-first / P2P</div>
     </div>
   </main>
   <script>

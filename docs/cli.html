@@ -1,0 +1,82 @@
+---
+title: Chita CLI
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chita — Referencia CLI</title>
+  <link rel="icon" href="./favicon.ico" />
+  <style>
+    :root{--bg:#0c0f0e;--bg2:#121715;--fg:#e6ece9;--muted:#8d9992;--border:#252e29;--lime:#c6ff00;--lime2:#d7ff4d;}
+    *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Inter,Arial,sans-serif}
+    a{color:var(--lime);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--fg)}
+    .brand img{width:34px;height:34px;border-radius:10px;border:1px solid #3a4a12;background:#111}
+    .brand span{font-weight:900;letter-spacing:.2em;font-size:18px}
+    .navlinks{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+    .navlinks a{color:var(--muted)} .navlinks a:hover{color:var(--fg);text-decoration:none}
+    h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em}
+    .lead{margin:0 0 24px;color:var(--muted);line-height:1.7}
+    .group{margin-top:18px}
+    .label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+    .cmd{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+    .cmd-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .cmd h3{margin:0;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--lime2)}
+    .cmd p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+    pre{margin:10px 0 0;background:#0a0d0c;border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#dbe7df}
+    .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="nav">
+      <a class="brand" href="./index.html"><img src="./icon-192.png" alt="Chita" /><span>CHITA</span></a>
+      <div class="navlinks">
+        <a href="./index.html">Inicio</a>
+        <a href="https://github.com/armitageCash/chita">GitHub</a>
+      </div>
+    </div>
+
+    <h1>Referencia CLI</h1>
+    <p class="lead">Comandos principales de Chita. Para ver todas las opciones: <code>chita --help</code>.</p>
+
+    <section class="group">
+      <p class="label">Repositorio</p>
+      <div class="cmd"><div class="cmd-top"><h3>chita init</h3></div><p>Inicializa un repositorio.</p><pre><code>chita init --path .</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita clone</h3></div><p>Clona un repositorio por P2P.</p><pre><code>chita clone &lt;chita://peerId@ip:port[/name]&gt;</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita status</h3></div><p>Muestra el estado del árbol de trabajo.</p><pre><code>chita status</code></pre></div>
+    </section>
+
+    <section class="group">
+      <p class="label">Cambios</p>
+      <div class="cmd"><div class="cmd-top"><h3>chita add</h3></div><p>Agrega archivos al staging.</p><pre><code>chita add .</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita commit</h3></div><p>Crea un commit.</p><pre><code>chita commit -m "mensaje"</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita log</h3></div><p>Historial de commits.</p><pre><code>chita log</code></pre></div>
+    </section>
+
+    <section class="group">
+      <p class="label">Ramas y sync</p>
+      <div class="cmd"><div class="cmd-top"><h3>chita branch</h3></div><p>Lista o crea ramas.</p><pre><code>chita branch</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita checkout</h3></div><p>Cambia de rama.</p><pre><code>chita checkout -b feature/mi-cambio</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita sync / push</h3></div><p>Sincroniza objetos y refs con peers.</p><pre><code>chita sync</code></pre></div>
+    </section>
+
+    <section class="group">
+      <p class="label">Colaboración</p>
+      <div class="cmd"><div class="cmd-top"><h3>chita pr</h3></div><p>Gestiona pull requests.</p><pre><code>chita pr --help</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita issue</h3></div><p>Gestiona issues.</p><pre><code>chita issue --help</code></pre></div>
+      <div class="cmd"><div class="cmd-top"><h3>chita --dashboard</h3></div><p>Abre el dashboard local (Admin).</p><pre><code>chita --repo . --dashboard</code></pre></div>
+    </section>
+
+    <div class="foot">
+      <div><a href="./index.html">Inicio</a> · <a href="https://github.com/armitageCash/chita">Repositorio</a></div>
+      <div>Chita · local-first / P2P</div>
+    </div>
+  </main>
+</body>
+</html>

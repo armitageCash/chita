@@ -36,3 +36,11 @@ Thumbs.db
 # Temp
 /tmp/
 .opencode/
+%%P%% 
+-p
+
+# Junk accidental files
+%P%
+-p
+({message
+apps/admin/({message
