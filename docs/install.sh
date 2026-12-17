@@ -11,6 +11,7 @@ arch="$(uname -m)"
 case "$os" in
   linux) os="linux" ;;
   darwin) os="macos" ;;
+  mingw*|msys*|cygwin*) os="windows" ;;
   *) echo "OS no soportado: $os" >&2; exit 1 ;;
  esac
 
@@ -20,9 +21,9 @@ case "$arch" in
   *) echo "Arquitectura no soportada: $arch" >&2; exit 1 ;;
  esac
 
-target="${arch}-unknown-${os}"
 if [ "$os" = "macos" ]; then target="${arch}-apple-darwin"; fi
 if [ "$os" = "linux" ]; then target="${arch}-unknown-linux-gnu"; fi
+if [ "$os" = "windows" ]; then target="${arch}-pc-windows"; BIN_NAME="chita.exe"; fi
 
 if [ "$VERSION" = "latest" ]; then
   api="https://api.github.com/repos/${REPO}/releases/latest"
