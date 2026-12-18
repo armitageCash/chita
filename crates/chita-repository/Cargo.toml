@@ -17,6 +17,7 @@ chita-object-store = { path = "../chita-object-store" }
 chita-storage = { path = "../chita-storage" }
 async-trait = { workspace = true }
 walkdir = "2.5"
+ignore = "0.4"
 
 serde = { workspace = true }
 serde_json = { workspace = true }

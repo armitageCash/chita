@@ -4,11 +4,13 @@ use chita_core::ids::BlobId;
 use chita_core::traits::{ObjectKind, Storage};
 use chita_protocol::objects::FileMode;
 use chita_storage::index::IndexOps;
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tokio::fs;
 use walkdir::WalkDir;
 
+use crate::chitaignore::ChitaIgnore;
 use crate::error::{RepositoryError, Result};
 
 /// Options for add operation.
@@ -44,7 +46,15 @@ pub async fn add_files(
         add_all(storage, index, repository_root).await?;
         return Ok(());
     }
-    
+
+    let ignore = ChitaIgnore::load(repository_root)?;
+    let tracked_paths: std::collections::HashSet<String> = index
+        .list()
+        .await?
+        .into_iter()
+        .map(|e| e.path)
+        .collect();
+
     for path in paths {
         add_path(
             storage.clone(),
@@ -53,10 +63,13 @@ pub async fn add_files(
             path,
             options.recursive,
             options.update,
+            &ignore,
+            &tracked_paths,
+            true,
         )
         .await?;
     }
-    
+
     Ok(())
 }
 
@@ -68,59 +81,140 @@ async fn add_path(
     path: &Path,
     recursive: bool,
     update: bool,
+    ignore: &ChitaIgnore,
+    tracked_paths: &std::collections::HashSet<String>,
+    explicit: bool,
 ) -> Result<()> {
     let path_str = path.to_string_lossy().to_string();
-    
+
     if path.is_dir() {
         if !recursive {
-            return Err(RepositoryError::InvalidObject { 
-                details: format!("'{}' is a directory (use -r for recursive)", path_str) 
+            return Err(RepositoryError::InvalidObject {
+                details: format!("'{}' is a directory (use -r for recursive)", path_str),
             });
         }
-        
-        // Walk directory recursively
-        for entry in WalkDir::new(path) {
-            let entry = entry.map_err(|e| RepositoryError::Io { details: e.to_string() })?;
+
+        let relative_dir = path.strip_prefix(repository_root).map_err(|_| {
+            RepositoryError::InvalidObject {
+                details: format!("Path '{}' is outside repository", path_str),
+            }
+        })?;
+        if !relative_dir.as_os_str().is_empty()
+            && ignore.is_ignored(relative_dir, true)
+            && explicit
+        {
+            return Err(RepositoryError::InvalidObject {
+                details: format!(
+                    "path '{}' is ignored by {} (use a more specific path if intended)",
+                    relative_dir.to_string_lossy().replace('\\', "/"),
+                    ChitaIgnore::FILE_NAME
+                ),
+            });
+        }
+
+        // Walk directory recursively, pruning ignored directories.
+        let walker = WalkDir::new(path).into_iter().filter_entry(|entry| {
             let entry_path = entry.path();
-            
+            if entry_path
+                .components()
+                .any(|component| component.as_os_str() == ".chita")
+            {
+                return false;
+            }
+            if entry_path == path {
+                return true;
+            }
+            let Ok(relative) = entry_path.strip_prefix(repository_root) else {
+                return true;
+            };
+            if relative.as_os_str().is_empty() {
+                return true;
+            }
+            if entry.file_type().is_dir() {
+                if ignore.is_ignored(relative, true) {
+                    let rel = relative.to_string_lossy().replace('\\', "/");
+                    let prefix = format!("{rel}/");
+                    let has_tracked_inside = tracked_paths.iter().any(|p| p.starts_with(&prefix));
+                    return has_tracked_inside;
+                }
+            }
+            true
+        });
+
+        for entry in walker {
+            let entry = entry.map_err(|e| RepositoryError::Io {
+                details: e.to_string(),
+            })?;
+            let entry_path = entry.path();
+
+            if entry_path.is_dir() {
+                continue;
+            }
+
             if entry_path.is_file() {
-                // Get relative path from repo root
-                if entry_path.components().any(|component| component.as_os_str() == ".chita") {
+                let relative = entry_path.strip_prefix(repository_root).map_err(|_| {
+                    RepositoryError::InvalidObject {
+                        details: format!("Path '{}' is outside repository", path_str),
+                    }
+                })?;
+                if relative.as_os_str().is_empty() {
                     continue;
                 }
-
-                let relative = entry_path.strip_prefix(repository_root)
-                    .map_err(|_| RepositoryError::InvalidObject { 
-                        details: format!("Path '{}' is outside repository", path_str) 
-                    })?;
-                
-                add_file(storage.clone(), index.clone(), repository_root, relative).await?;
+                let rel = relative.to_string_lossy().replace('\\', "/");
+                if ignore.is_ignored(relative, false) && !tracked_paths.contains(&rel) {
+                    // Silently skip ignored untracked files discovered during directory walk.
+                    continue;
+                }
+                add_file(
+                    storage.clone(),
+                    index.clone(),
+                    repository_root,
+                    relative,
+                )
+                .await?;
             }
         }
     } else if path.is_file() {
         // Get relative path from repo root
-        let relative = path.strip_prefix(repository_root)
-            .map_err(|_| RepositoryError::InvalidObject { 
-                details: format!("Path '{}' is outside repository", path_str) 
-            })?;
-        
+        let relative = path.strip_prefix(repository_root).map_err(|_| {
+            RepositoryError::InvalidObject {
+                details: format!("Path '{}' is outside repository", path_str),
+            }
+        })?;
+
+        if explicit && ignore.is_ignored(relative, false) {
+            let tracked = index.get(relative.to_string_lossy().replace('\\', "/").as_str()).await?.is_some();
+            if !tracked {
+                return Err(RepositoryError::InvalidObject {
+                    details: format!(
+                        "path '{}' is ignored by {}",
+                        relative.to_string_lossy().replace('\\', "/"),
+                        ChitaIgnore::FILE_NAME
+                    ),
+                });
+            }
+        }
+
         add_file(storage, index, repository_root, relative).await?;
     } else {
         // File doesn't exist - could be a deletion
         if update {
             // In update mode, remove from index if file is deleted
-            let relative = path.strip_prefix(repository_root)
-                .map_err(|_| RepositoryError::InvalidObject { 
-                    details: format!("Path '{}' is outside repository", path_str) 
-                })?;
-            index.remove(relative.to_string_lossy().as_ref()).await?;
+            let relative = path.strip_prefix(repository_root).map_err(|_| {
+                RepositoryError::InvalidObject {
+                    details: format!("Path '{}' is outside repository", path_str),
+                }
+            })?;
+            index
+                .remove(relative.to_string_lossy().as_ref())
+                .await?;
         } else {
-            return Err(RepositoryError::Io { 
-                details: format!("Path '{}' does not exist", path_str) 
+            return Err(RepositoryError::Io {
+                details: format!("Path '{}' does not exist", path_str),
             });
         }
     }
-    
+
     Ok(())
 }
 
@@ -454,5 +548,121 @@ mod tests {
         let entry = index.get("file1.txt").await.unwrap().unwrap();
         let new_blob_id = chita_core::ids::BlobId::from_data(b"modified content");
         assert_eq!(entry.object_id, new_blob_id.into());
+    }
+
+    #[tokio::test]
+    async fn test_add_recursive_respects_chitaignore() {
+        let (_temp_dir, storage, index, repo_path) = setup_repo().await;
+
+        fs::write(repo_path.join(".chitaignore"), "node_modules/\n*.log\n").await.unwrap();
+        fs::create_dir_all(repo_path.join("node_modules/pkg")).await.unwrap();
+        fs::write(repo_path.join("node_modules/pkg/index.js"), b"console.log('hi')").await.unwrap();
+        fs::write(repo_path.join("debug.log"), b"noise").await.unwrap();
+        fs::write(repo_path.join("app.txt"), b"keep me").await.unwrap();
+
+        add_files(
+            storage.clone(),
+            index.clone(),
+            &repo_path,
+            &[repo_path.clone()],
+            AddOptions { recursive: true, ..Default::default() },
+        )
+        .await
+        .unwrap();
+
+        let entries = index.list().await.unwrap();
+        let paths: Vec<String> = entries.iter().map(|e| e.path.clone()).collect();
+        assert!(paths.contains(&"app.txt".to_string()));
+        assert!(paths.contains(&".chitaignore".to_string()));
+        assert!(!paths.iter().any(|p| p.starts_with("node_modules/")));
+        assert!(!paths.contains(&"debug.log".to_string()));
+    }
+
+    #[tokio::test]
+    async fn test_add_explicit_ignored_file_fails() {
+        let (_temp_dir, storage, index, repo_path) = setup_repo().await;
+
+        fs::write(repo_path.join(".chitaignore"), "*.log\n").await.unwrap();
+        fs::write(repo_path.join("debug.log"), b"noise").await.unwrap();
+
+        let result = add_files(
+            storage.clone(),
+            index.clone(),
+            &repo_path,
+            &[repo_path.join("debug.log")],
+            AddOptions::default(),
+        )
+        .await;
+
+        assert!(result.is_err());
+        let err = result.unwrap_err().to_string();
+        assert!(err.contains("ignored"));
+    }
+
+    #[tokio::test]
+    async fn test_add_explicit_ignored_file_already_tracked_succeeds() {
+        let (_temp_dir, storage, index, repo_path) = setup_repo().await;
+
+        // Track file first (no ignore yet).
+        fs::write(repo_path.join("debug.log"), b"v1").await.unwrap();
+        add_files(
+            storage.clone(),
+            index.clone(),
+            &repo_path,
+            &[repo_path.join("debug.log")],
+            AddOptions::default(),
+        )
+        .await
+        .unwrap();
+
+        // Now ignore it, modify it, and add again: should succeed because it's already tracked.
+        fs::write(repo_path.join(".chitaignore"), "*.log\n").await.unwrap();
+        fs::write(repo_path.join("debug.log"), b"v2").await.unwrap();
+        let result = add_files(
+            storage.clone(),
+            index.clone(),
+            &repo_path,
+            &[repo_path.join("debug.log")],
+            AddOptions::default(),
+        )
+        .await;
+
+        assert!(result.is_ok());
+    }
+
+    #[tokio::test]
+    async fn test_add_recursive_includes_tracked_file_inside_ignored_dir() {
+        let (_temp_dir, storage, index, repo_path) = setup_repo().await;
+
+        // Track a file inside a dir, then ignore that dir and modify the file.
+        fs::create_dir_all(repo_path.join("ignored_dir")).await.unwrap();
+        fs::write(repo_path.join("ignored_dir/keep.txt"), b"v1").await.unwrap();
+        add_files(
+            storage.clone(),
+            index.clone(),
+            &repo_path,
+            &[repo_path.join("ignored_dir")],
+            AddOptions { recursive: true, ..Default::default() },
+        )
+        .await
+        .unwrap();
+
+        fs::write(repo_path.join(".chitaignore"), "ignored_dir/\n").await.unwrap();
+        fs::write(repo_path.join("ignored_dir/keep.txt"), b"v2").await.unwrap();
+
+        // Recursive add from root should still update the tracked file.
+        add_files(
+            storage.clone(),
+            index.clone(),
+            &repo_path,
+            &[repo_path.clone()],
+            AddOptions { recursive: true, ..Default::default() },
+        )
+        .await
+        .unwrap();
+
+        let entry = index.get("ignored_dir/keep.txt").await.unwrap().unwrap();
+        let expected = chita_core::ids::BlobId::from_data(b"v2");
+        assert_eq!(entry.object_id, expected.into());
     }
 }

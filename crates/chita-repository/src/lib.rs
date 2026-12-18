@@ -10,6 +10,7 @@
 
 pub mod add_remove;
 pub mod checkout;
+pub mod chitaignore;
 pub mod commit_builder;
 pub mod error;
 pub mod hooks;
@@ -29,3 +30,4 @@ pub use crate::log::{LogOptions, LogWalker};
 pub use crate::tree_builder::TreeBuilder;
 pub use crate::refs::{BranchInfo, RefManager};
 pub use crate::checkout::{checkout, CheckoutOptions, CheckoutResult};
+pub use crate::chitaignore::ChitaIgnore;
