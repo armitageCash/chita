@@ -97,22 +97,23 @@ title: Chita
     </section>
 
     <section class="section">
-      <p class="label">Comandos básicos</p>
+      <p class="label">Primeros pasos</p>
       <div class="grid">
         <div class="card">
-          <h3>Clonar</h3>
-          <p>Trae un repositorio a tu máquina.</p>
-          <pre><code><span class="cmd">chita clone &lt;uri&gt;</span></code></pre>
+          <h3>1. Crea tu identidad</h3>
+          <p>Genera tu identidad local y selecciónala.</p>
+          <pre><code><span class="cmd">chita identity generate --name tu-nombre --passphrase "tu-passphrase"</span>
+<span class="cmd">chita identity use tu-nombre</span></code></pre>
         </div>
         <div class="card">
-          <h3>Commit</h3>
-          <p>Guarda cambios en el historial local.</p>
-          <pre><code><span class="cmd">chita commit -m "mensaje"</span></code></pre>
+          <h3>2. Configura la red</h3>
+          <p>Prepara la sincronización P2P en tu máquina.</p>
+          <pre><code><span class="cmd">chita network setup</span></code></pre>
         </div>
         <div class="card">
-          <h3>Push / Sync</h3>
-          <p>Sincroniza con tus peers.</p>
-          <pre><code><span class="cmd">chita push</span></code></pre>
+          <h3>3. Abre el dashboard</h3>
+          <p>Inicia Chita Admin en local para trabajar desde la UI.</p>
+          <pre><code><span class="cmd">chita --dashboard</span></code></pre>
         </div>
       </div>
     </section>
